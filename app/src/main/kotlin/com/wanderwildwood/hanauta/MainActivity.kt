@@ -56,6 +56,8 @@ class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalComposeUiApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // The volume buttons set the sound this app plays, also while nothing is playing.
+        volumeControlStream = android.media.AudioManager.STREAM_MUSIC
         com.wanderwildwood.hanauta.audio.RecordService.channel(this)
         if (savedInstanceState == null) {
             // Copies left by an earlier run: files sent long ago, and a shared file whose read
